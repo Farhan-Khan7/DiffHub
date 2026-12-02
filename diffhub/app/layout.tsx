@@ -3,10 +3,11 @@ import { Geist, Geist_Mono, Oxanium } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { QueryProvider } from "@/components/providers/query-provider";
 
-const ebGaramondHeading = Oxanium({subsets:['latin'],variable:'--font-heading'});
+const ebGaramondHeading = Oxanium({ subsets: ['latin'], variable: '--font-heading' });
 
-const notoSans = Oxanium({subsets:['latin'],variable:'--font-sans'});
+const notoSans = Oxanium({ subsets: ['latin'], variable: '--font-sans' });
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,7 +36,8 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <ThemeProvider
+        <QueryProvider>
+          <ThemeProvider
             attribute="class"
             defaultTheme="dark"
             enableSystem
@@ -43,7 +45,8 @@ export default function RootLayout({
           >
             {children}
           </ThemeProvider>
-          </body>
+        </QueryProvider>
+      </body>
     </html>
   );
 }
