@@ -2,6 +2,7 @@
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { useFormStatus } from "react-dom";
+import { signInWithGithub } from "../actions";
 
 
 
@@ -19,13 +20,44 @@ export function GithubIcon() {
 }
 
 function SubmitButton() {
-    const { pending } = useFormStatus();
+  const { pending } = useFormStatus();
 
-    let buttonLabel = "Redirecting to GitHub...";
-    let buttonIcon = <GithubIcon />;
+  let buttonLabel = "Redirecting to GitHub...";
+  let buttonIcon = <GithubIcon />;
 
-    if (pending) {
-        buttonLabel = "Redirecting to GitHub...";
-        buttonIcon = <Spinner className="size-4"/>;
-    }
+  if (pending) {
+    buttonLabel = "Redirecting to GitHub...";
+    buttonIcon = <Spinner className="size-4" />;
+  }
+
+
+  return (
+    <Button
+      type="submit"
+      className={"w-full"}
+      disabled={pending}
+      size={"lg"}
+    >
+      {buttonIcon}
+      {buttonLabel}
+    </Button>
+  );
+}
+
+
+type GithubSignInFormProps = {
+  callbackUrl?: string;
+};
+
+export function GithubSignInForm({ callbackUrl }: GithubSignInFormProps) {
+  return (
+    <form action={signInWithGithub} className="w-full">
+      {
+        callbackUrl ? (
+          <input type="hidden" name="callbackUrl" value={callbackUrl} />
+        ) : null
+      }
+      <SubmitButton />
+    </form>
+  )
 }
